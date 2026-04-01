@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathan Hartwell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1b2a3b;
+      --navy-mid: #243447;
+      --gold: #c09a5b;
+      --gold-light: #d4b483;
+      --cream: #f8f5f0;
+      --white: #ffffff;
+      --text: #2c2c2c;
+      --text-mid: #4a4a4a;
+      --text-light: #777;
+      --border: #e0d8ce;
+      --rule: #c09a5b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--cream);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 48px;
+      height: 60px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 120px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(192,154,91,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 720px; margin: 0 auto; padding: 0 32px; }
+    .hero-rule {
+      width: 48px; height: 2px;
+      background: var(--gold);
+      margin: 0 auto 28px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-summary {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 580px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+    }
+    .hero-contacts {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    .hero-contacts a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid rgba(192,154,91,0.35);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hero-contacts a:hover { color: var(--gold-light); border-color: var(--gold); }
+    .hero-contacts .sep { color: rgba(255,255,255,0.2); font-size: 0.8rem; }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 72px 32px 96px;
+    }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 72px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold) 0%, var(--border) 100%);
+    }
+
+    /* ── EXPERIENCE ── */
+    .company-block { margin-bottom: 48px; }
+    .company-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .company-meta {
+      font-size: 0.83rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    .role-block { margin-bottom: 24px; padding-left: 20px; border-left: 2px solid var(--border); }
+    .role-block:last-child { margin-bottom: 0; }
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .role-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .role-dates {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .role-block ul { padding-left: 18px; }
+    .role-block ul li {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    /* ── TOOLS GRID ── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .tool-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 4px;
+      padding: 20px 22px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .tool-card:hover {
+      box-shadow: 0 6px 20px rgba(27,42,59,0.1);
+      transform: translateY(-2px);
+    }
+    .tool-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .tool-tech {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .tool-desc {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+
+    /* ── SKILLS ── */
+    .skills-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 32px 40px;
+    }
+    .skill-group h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-group ul { list-style: none; }
+    .skill-group ul li {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      padding: 3px 0;
+      padding-left: 14px;
+      position: relative;
+    }
+    .skill-group ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .edu-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px 28px;
+    }
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .edu-school { font-size: 0.9rem; color: var(--text-mid); }
+    .edu-year { font-size: 0.82rem; color: var(--gold); font-weight: 500; margin-top: 6px; }
+
+    /* ── CONTACT ── */
+    .contact-strip {
+      background: var(--navy);
+      border-radius: 6px;
+      padding: 40px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .contact-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .contact-strip p { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 4px; }
+    .contact-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .contact-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .contact-btn.primary {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .contact-btn.primary:hover { background: var(--gold-light); }
+    .contact-btn.secondary {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.85);
+    }
+    .contact-btn.secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      main { padding: 56px 20px 72px; }
+      .skills-columns { grid-template-columns: 1fr 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .contact-strip { flex-direction: column; text-align: center; padding: 32px 24px; }
+    }
+    @media (max-width: 480px) {
+      .skills-columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Jonathan Hartwell</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-rule"></div>
+    <h1>Jonathan Hartwell</h1>
+    <p class="hero-title">Principal Solutions Consultant &nbsp;·&nbsp; Strategic Operator &nbsp;·&nbsp; Builder</p>
+    <p class="hero-summary">
+      15+ years driving enterprise growth, scaling operations, and building tools that create organizational leverage at fast-growth SaaS companies. Currently Principal SC at Benevity, operating at the intersection of strategy, technology, and execution.
+    </p>
+    <div class="hero-contacts">
+      <a href="mailto:hartwell.jonathan@gmail.com">hartwell.jonathan@gmail.com</a>
+      <span class="sep">·</span>
+      <a href="tel:9543093004">(954) 309-3004</a>
+      <span class="sep">·</span>
+      <a href="https://linkedin.com/in/jonathanhartwell" target="_blank">LinkedIn</a>
+      <span class="sep">·</span>
+      <span style="color:rgba(255,255,255,0.5);font-size:0.88rem;">St. Petersburg, FL</span>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-header">
+      <h2>Experience</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="company-block">
+      <div class="company-name">Benevity, Inc.</div>
+      <div class="company-meta">Calgary, AB &nbsp;·&nbsp; Remote &nbsp;·&nbsp; 2019 – Present</div>
+
+      <div class="role-block">
+        <div class="role-header">
+          <span class="role-title">Principal Solutions Consultant</span>
+          <span class="role-dates">Late 2024 – Present</span>
+        </div>
+        <ul>
+          <li>Promoted to Principal SC—Benevity's highest individual contributor level—in recognition of sustained org-wide impact across deal strategy, team development, and process improvement.</li>
+          <li>Lead the most complex and strategic sales opportunities; drive executive-level discussions, contract negotiations, and custom SOW development on high-stakes deals.</li>
+          <li>Own cross-departmental process improvement projects end-to-end: identify gaps, build project plans, align stakeholders, and drive execution to completion.</li>
+          <li>Lead team enablement through deal spotlights, call reviews, feature training, and onboarding programs for incoming Solution Consultants.</li>
+          <li>Deliver quarterly market and product gap feedback directly to product and leadership teams; represent Benevity at industry conferences.</li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="role-header">
+          <span class="role-title">Senior Technical Solutions Consultant</span>
+          <span class="role-dates">April 2022 – Late 2024</span>
+        </div>
+        <ul>
+          <li>Led strategic pre-sales for Fortune 500 clients including Toyota and Coca-Cola across the full deal-size spectrum. Achieved 150% and 191% of annual quota.</li>
+          <li>Built 8+ internal tools broadly adopted across the SC and sales org, including a Chrome extension for demo theming, Salesforce-connected capacity planner, and global enablement recommendation engine.</li>
+          <li>Served as deal coach and technical advisor on complex opportunities; mentored incoming Solution Consultants and established repeatable onboarding frameworks.</li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="role-header">
+          <span class="role-title">Technical Solutions Consultant</span>
+          <span class="role-dates">June 2019 – March 2022</span>
+        </div>
+        <ul>
+          <li>Executed end-to-end pre-sales cycles for mid-market and enterprise prospects; attained 150% of quota in first year.</li>
+          <li>Redesigned the sales-to-implementation handoff process; built the Local Experience Suggester tool in year one, replacing a manual country and currency recommendation process.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="company-block">
+      <div class="company-name">DocuPhase</div>
+      <div class="company-meta">Clearwater, FL &nbsp;·&nbsp; 2014 – 2019</div>
+
+      <div class="role-block">
+        <div class="role-header">
+          <span class="role-title">Professional Services Manager</span>
+          <span class="role-dates">Oct 2017 – June 2019</span>
+        </div>
+        <ul>
+          <li>Managed a SaaS implementation team; designed client onboarding programs and co-authored Statements of Work with sales and project teams.</li>
+          <li>Built a dynamic SQL permission system (stored procedures and triggers) that auto-propagated document access up org hierarchies—adopted as a core product feature across the platform.</li>
+        </ul>
+      </div>
+
+      <div class="role-block">
+        <div class="role-header">
+          <span class="role-title">Process Improvement Consultant</span>
+          <span class="role-dates">Dec 2014 – Sept 2017</span>
+        </div>
+        <ul>
+          <li>Led end-to-end enterprise implementations of business automation solutions; built repeatable playbooks that reduced delivery variance across engagements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="company-block">
+      <div class="company-name">Nextech Systems</div>
+      <div class="company-meta">Tampa, FL &nbsp;·&nbsp; 2011 – 2014</div>
+      <div class="role-block">
+        <div class="role-header">
+          <span class="role-title">Senior Technical Support Specialist</span>
+          <span class="role-dates">Oct 2011 – Nov 2014</span>
+        </div>
+        <ul>
+          <li>Conducted SQL-based data reconciliation and built custom reporting; delivered technical training to enterprise healthcare clients.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="company-block">
+      <div class="company-name">Marriott International</div>
+      <div class="company-meta">Clearwater, FL &nbsp;·&nbsp; 2008 – 2011</div>
+      <div class="role-block">
+        <div class="role-header">
+          <span class="role-title">Assistant General Manager / Operations Specialist Manager</span>
+          <span class="role-dates">Jan 2008 – Oct 2011</span>
+        </div>
+        <ul>
+          <li>Managed full P&amp;L and operations across multiple properties; selected for interim leadership at underperforming locations to implement operational turnarounds.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="section" id="tools">
+    <div class="section-header">
+      <h2>Tools Built</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">Benevity Resource Override</div>
+        <div class="tool-tech">Chrome Extension · JS / HTML</div>
+        <div class="tool-desc">Dynamically themed demo environments org-wide during live prospect demonstrations, giving each session a client-accurate look and feel.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Capacity Planning Tool</div>
+        <div class="tool-tech">Google Sheets · Apps Script · Salesforce</div>
+        <div class="tool-desc">Tracked SC team availability in real time, flagged meeting conflicts, and surfaced coverage gaps by pulling live data from Salesforce.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Local Experience Suggester</div>
+        <div class="tool-tech">Excel · VBA</div>
+        <div class="tool-desc">Analyzed prospect employee geography and currency capability to generate country and currency enablement recommendations, replacing a manual process.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Workback Presentation Tool</div>
+        <div class="tool-tech">Google Slides · Apps Script</div>
+        <div class="tool-desc">Auto-generated milestone-based sales timelines from a target go-live date, eliminating manual date calculation across the full deal cycle.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Demo Site Maintenance</div>
+        <div class="tool-tech">Python · Playwright</div>
+        <div class="tool-desc">Automated year-end reconciliation and configuration resets across all demo environments, replacing a manual annual process run across the SC team.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Bulk NPO Nomination POC</div>
+        <div class="tool-tech">API · Google Sheets · Apps Script</div>
+        <div class="tool-desc">Enabled implementation teams to nominate entire nonprofit lists via API during client onboarding, replacing one-by-one manual entry. Under review for platform adoption.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Dynamic Permission System</div>
+        <div class="tool-tech">SQL · Stored Procedures · Triggers</div>
+        <div class="tool-desc">Auto-propagated document access rights up client org hierarchies from contributor to CEO. Built as a client solution at DocuPhase; adopted as a core product feature.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Prospect/RFP Folder Creator</div>
+        <div class="tool-tech">AppleScript · Google Apps Script</div>
+        <div class="tool-desc">Standardized folder and file structure creation across the sales and proposals team, ensuring consistent organization from first prospect touch through close.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <h2>Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-columns">
+      <div class="skill-group">
+        <h3>Strategy &amp; Operations</h3>
+        <ul>
+          <li>Enterprise Deal Strategy</li>
+          <li>Pre-Sales Solution Design</li>
+          <li>Process &amp; Workflow Optimization</li>
+          <li>Cross-functional Program Mgmt</li>
+          <li>Structured Problem Solving</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Technical</h3>
+        <ul>
+          <li>SQL &amp; Data Analysis</li>
+          <li>Python · Playwright</li>
+          <li>Google Apps Script · JS</li>
+          <li>Chrome Extension Dev</li>
+          <li>API Integration</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Platforms &amp; Tools</h3>
+        <ul>
+          <li>Salesforce</li>
+          <li>Google Workspace</li>
+          <li>Asana · Confluence</li>
+          <li>Loopio</li>
+          <li>Excel / VBA</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-header">
+      <h2>Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">B.S. Information Systems Management</div>
+        <div class="edu-school">University of South Florida</div>
+        <div class="edu-year">May 2013</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.S. Event &amp; Hospitality Management</div>
+        <div class="edu-school">University of Florida</div>
+        <div class="edu-year">December 2007</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="contact-strip">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Open to strategic operations, revenue ops, and high-impact IC roles at fast-growth companies.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-btn primary" href="mailto:hartwell.jonathan@gmail.com">Email Me</a>
+        <a class="contact-btn secondary" href="https://linkedin.com/in/jonathanhartwell" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Jonathan Hartwell &nbsp;·&nbsp; St. Petersburg, FL &nbsp;·&nbsp; githartwell.github.io</p>
+</footer>
+
+</body>
+</html>
